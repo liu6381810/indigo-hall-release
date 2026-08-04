@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Build release bundle
+        run: |
+          mkdir -p dist
+          cp src/hello.py dist/hello.py
+          echo "Indigo Hall release build" > dist/build-info.txt
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: indigo-hall-build
+          path: dist/
